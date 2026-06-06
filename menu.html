@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      src="https://kit.fontawesome.com/9e3d66b985.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script> -->
+  </head>
+  <div class="custom-modal-overlay" id="loginModal">
+    <div class="custom-modal">
+      <h3>Login Required</h3>
+      <p>You need to be logged in to add items to your cart.</p>
+      <div class="custom-modal-btns">
+        <button
+          class="custom-modal-cancel"
+          onclick="
+            document.getElementById('loginModal').classList.remove('active')
+          "
+        >
+          Cancel
+        </button>
+        <a href="login.html" class="custom-modal-confirm">Go to Login</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-modal-overlay" id="thankYouModal">
+    <div class="custom-modal">
+      <div style="font-size: 48px; text-align: center; margin-bottom: 12px">
+        🎉
+      </div>
+      <h3>Thank you for your purchase!</h3>
+      <p>Your order has been placed successfully.</p>
+      <div class="custom-modal-btns">
+        <a href="menu.html" class="custom-modal-confirm">Back to Menu</a>
+      </div>
+    </div>
+  </div>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="navbar-left">
+          <a href="index.html" class="navbar-logo">Foodie</a>
+          <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+          </ul>
+        </div>
+
+        <div class="navbar-right">
+          <button class="cart-btn">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+            <span class="cart-number">0</span>
+          </button>
+
+          <button class="btn-login"><a href="login.html">Login</a></button>
+          <button class="btn-signup"><a href="signup.html">Sign Up</a></button>
+
+          <div class="mobile-auth" id="mobileAuth">
+            <button class="mobile-auth-btn" id="mobileAuthBtn">
+              <i class="fa-solid fa-user"></i> Account
+              <i class="fa-solid fa-chevron-down" style="font-size: 11px"></i>
+            </button>
+            <div class="mobile-auth-dropdown" id="mobileAuthDropdown">
+              <a href="login.html">Login</a>
+              <a href="signup.html">Sign Up</a>
+            </div>
+          </div>
+
+          <button class="mobile-filter-btn" id="mobileFilterBtn">
+            <i class="fa-solid fa-sliders"></i> Filters
+          </button>
+
+          <div class="user-avatar" id="userAvatar">
+            <i class="fa-solid fa-user"></i>
+            <div class="avatar-dropdown" id="avatarDropdown">
+              <p class="avatar-greeting" id="avatarGreeting">Hello!</p>
+              <button class="avatar-signout" id="signOutBtn">Sign Out</button>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-controls">
+          <a href="login.html" class="mobile-login-btn">Login</a>
+          <a href="signup.html" class="mobile-signup-btn">Sign Up</a>
+        </div>
+      </nav>
+    </header>
+    <!-- <div class="nav-auth-container">
+      <div class="desktop-auth">
+        <button id="loginSubmit">Login</button>
+        <button id="signupSubmit">Sign Up</button>
+      </div>
+
+      <div class="mobile-action-btn">
+        <button id="mobileMenuBtn">⚡ Quick Menu</button>
+      </div>
+    </div> -->
+    <section class="section">
+      <h2>Popular Dishes</h2>
+      <div class="cards-grid"></div>
+    </section>
+
+    <div class="menu-layout">
+      <aside class="filters-sidebar" id="filtersSidebar">
+        <h2>Filters</h2>
+
+        <div class="filter-group">
+          <label for="filterSearch">Search</label>
+          <input
+            type="text"
+            class="filter-search"
+            id="filterSearch"
+            placeholder="Search dishes..."
+          />
+        </div>
+
+        <div class="filter-group">
+          <label>Categories</label>
+          <div class="category-list" id="categoryList"></div>
+        </div>
+
+        <div class="filter-group">
+          <div class="toggle-row">
+            <label>Vegeterian Only</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="filterVegeterian" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Spiciness (0-5)</label>
+          <input
+            type="range"
+            class="range-slider"
+            id="filterSpiciness"
+            min="0"
+            max="5"
+            step="1"
+            value="0"
+          />
+
+          <div class="range-label">
+            Level: <span id="spicinessVal">not selected</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Minimum Rating</label>
+          <input
+            type="range"
+            class="range-slider"
+            id="filterRating"
+            min="0"
+            max="5"
+            step="1"
+            value="0"
+          />
+
+          <div class="range-label">
+            <span class="star"
+              ><i class="fa-regular fa-star"></i>
+              <span id="ratingVal">0.0</span></span
+            >
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label>Max price</label>
+          <input
+            type="range"
+            class="range-slider"
+            id="filterMaxPrice"
+            min="0"
+            max="500"
+            step="10"
+            value="500"
+          />
+
+          <div class="range-label">
+            <i class="fa-solid fa-dollar-sign"></i>
+            <span id="maxPriceVal">500</span>+
+          </div>
+        </div>
+      </aside>
+
+      <main class="menu-main">
+        <!-- <div class="menu-header"> -->
+        <!-- <h1>Menu</h1> -->
+        <!-- <p id="productCount">Loading...</p> -->
+        <!-- </div> -->
+
+        <div class="menu-grid" id="menuGrid"></div>
+        <div class="pagination" id="pagination"></div>
+      </main>
+    </div>
+
+    <div class="pagination" id="pagination">
+      <button id="productsPrevious">Previous</button>
+      <span id="productsPagePreview"></span>
+      <button id="productsNext">Next</button>
+    </div>
+
+    <select id="categories"></select>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Foodie</div>
+          <p>Delicious food delivered to your door</p>
+          <div class="footer-socials">
+            <a href="index.html"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="index.html"><i class="fa-brands fa-instagram"></i></a>
+            <a href="index.html"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>
+            123 Food Street <br />City, State 12345 <br />Phone: (555) 123-4567
+            <br />Mon-Sun: 10AM - 10PM <br />
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Contact</a></li>
+            <li><a href="">Terms of Service</a></li>
+            <li><a href="">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p>Subscribe to get special offers</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://ge.itstep.org/">Created by: IT Academy STEP Georgia</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="main.js"></script>
+  </body>
+</html>

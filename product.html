@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product – Foodie</title>
+    <script
+      src="https://kit.fontawesome.com/9e3d66b985.js"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="navbar-left">
+          <a href="index.html" class="navbar-logo">Foodie</a>
+          <ul class="navbar-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+          </ul>
+        </div>
+        <div class="navbar-right">
+          <button class="cart-btn">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a>
+            <span class="cart-number">0</span>
+          </button>
+
+          <button class="btn-login"><a href="login.html">Login</a></button>
+          <button class="btn-signup"><a href="signup.html">Sign Up</a></button>
+
+          <div class="mobile-auth" id="mobileAuth">
+            <button class="mobile-auth-btn" id="mobileAuthBtn">
+              <i class="fa-solid fa-user"></i> Account
+              <i class="fa-solid fa-chevron-down" style="font-size: 11px"></i>
+            </button>
+            <div class="mobile-auth-dropdown" id="mobileAuthDropdown">
+              <a href="login.html">Login</a>
+              <a href="signup.html">Sign Up</a>
+            </div>
+          </div>
+
+          <button class="mobile-filter-btn" id="mobileFilterBtn">
+            <i class="fa-solid fa-sliders"></i> Filters
+          </button>
+
+          <div class="user-avatar" id="userAvatar">
+            <i class="fa-solid fa-user"></i>
+            <div class="avatar-dropdown" id="avatarDropdown">
+              <p class="avatar-greeting" id="avatarGreeting">Hello!</p>
+              <button class="avatar-signout" id="signOutBtn">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main style="padding-top: 60px">
+      <div class="product-detail">
+        <div class="product-detail-img">
+          <img id="pdImage" src="" alt="" />
+        </div>
+
+        <div class="product-detail-info">
+          <h1 class="product-detail-name" id="pdName"></h1>
+
+          <div class="product-detail-stars">
+            <span id="pdStars"></span>
+            <span class="rating-text" id="pdRatingText"></span>
+          </div>
+
+          <p class="product-detail-price" id="pdPrice"></p>
+
+          <span class="badge-vegetarian" id="pdVegetarian">
+            <i class="fa-solid fa-leaf"></i> Vegetarian
+          </span>
+
+          <p class="product-detail-desc" id="pdDesc"></p>
+
+          <p class="product-detail-section-title">Ingredients:</p>
+          <div class="ingredients-grid" id="pdIngredients"></div>
+
+          <p class="product-detail-section-title">Preparation Method:</p>
+          <p class="preparation-text" id="pdPreparation"></p>
+
+          <div class="quantity-row">
+            <div class="quantity-control">
+              <button id="pdMinus">−</button>
+              <span id="pdQuantity">1</span>
+              <button id="pdPlus">+</button>
+            </div>
+          </div>
+
+          <button class="btn-add-cart-detail" id="pdAddToCart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <div class="custom-modal-overlay" id="loginModal">
+      <div class="custom-modal">
+        <h3>Login Required</h3>
+        <p>You need to be logged in to add items to your cart.</p>
+        <div class="custom-modal-btns">
+          <button
+            class="custom-modal-cancel"
+            onclick="
+              document.getElementById('loginModal').classList.remove('active')
+            "
+          >
+            Cancel
+          </button>
+          <a href="login.html" class="custom-modal-confirm">Go to Login</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">Foodie</div>
+          <p>Delicious food delivered to your door</p>
+          <div class="footer-socials">
+            <a href="index.html"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="index.html"><i class="fa-brands fa-instagram"></i></a>
+            <a href="index.html"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <p>
+            123 Food Street <br />City, State 12345 <br />Phone: (555) 123-4567
+            <br />Mon-Sun: 10AM - 10PM
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Contact</a></li>
+            <li><a href="">Terms of Service</a></li>
+            <li><a href="">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Newsletter</h3>
+          <p>Subscribe to get special offers</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email" />
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://ge.itstep.org/">Created by: IT Academy STEP Georgia</a>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="main.js"></script>
+  </body>
+</html>
