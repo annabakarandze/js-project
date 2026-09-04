@@ -1,4 +1,8 @@
+require("dotenv").config();
+
 let BASE_URL = `https://restaurantapi.stepacademy.ge`;
+
+const apiKey = process.env.API_KEY;
 
 //auth
 const signupSubmitBtn = document.getElementById("signupSubmit");
@@ -58,7 +62,7 @@ async function register() {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
 
     body: JSON.stringify({
@@ -110,7 +114,7 @@ async function login() {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
     body: JSON.stringify({ email, password }),
   });
@@ -151,7 +155,7 @@ async function accessToken(token) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-API-KEY": "REDACTED",
+        "X-API-KEY": apiKey,
       },
     },
   );
@@ -212,13 +216,13 @@ async function forgotPassword(email) {
 }
 
 async function resetPassword() {
-  const token = "REDACTED";
+  const token = apiKey;
   const newPassword = document.getElementById("newPassword").value;
   const response = await fetch(`${BASE_URL}/api/auth/reset-password`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
     body: JSON.stringify({ token, newPassword }),
   });
@@ -242,7 +246,7 @@ async function addToCartAsync(productId) {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
       Authorization: "Bearer " + localStorage.getItem("accessToken"),
     },
     body: JSON.stringify({ productId, quantity: 1 }),
@@ -264,7 +268,7 @@ async function removeFromCartAsync(itemId) {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
-        "X-API-KEY": "REDACTED",
+        "X-API-KEY": apiKey,
         Authorization: "Bearer " + localStorage.getItem("accessToken"),
       },
     },
@@ -287,7 +291,7 @@ async function editQuantity(itemId, quantity) {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
       Authorization: "Bearer " + localStorage.getItem("accessToken"),
     },
     body: JSON.stringify({ itemId, quantity }),
@@ -308,7 +312,7 @@ async function checkout() {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
       Authorization: "Bearer " + localStorage.getItem("accessToken"),
     },
   });
@@ -328,7 +332,7 @@ async function getCategories() {
   const response = await fetch(`${BASE_URL}/api/categories`, {
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
   });
   if (!response.ok) {
@@ -420,7 +424,7 @@ async function loadProductPage() {
   const response = await fetch(`${BASE_URL}/api/products/${id}`, {
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
   });
   const data = await response.json();
@@ -497,7 +501,7 @@ async function getProducts(take, page) {
     {
       headers: {
         "Content-Type": "application/json",
-        "X-API-KEY": "REDACTED",
+        "X-API-KEY": apiKey,
       },
     },
   );
@@ -709,7 +713,7 @@ async function getFilteredAsync() {
     let response = await fetch(url, {
       headers: {
         "Content-Type": "application/json",
-        "X-API-KEY": "REDACTED",
+        "X-API-KEY": apiKey,
       },
     });
 
@@ -785,7 +789,7 @@ async function getCartAsync() {
     const response = await fetch(`${BASE_URL}/api/cart`, {
       headers: {
         "Content-Type": "application/json",
-        "X-API-KEY": "REDACTED",
+        "X-API-KEY": apiKey,
         Authorization: `Bearer ${token}`,
       },
     });
@@ -859,7 +863,7 @@ async function healthCheck() {
   const response = await fetch(`${BASE_URL}/health`, {
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
   });
   if (!response.ok) {
@@ -876,7 +880,7 @@ async function getUser() {
   const response = await fetch(`${BASE_URL}/api/users/me`, {
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
       Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
     },
   });
@@ -890,7 +894,7 @@ async function changePassword() {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      "X-API-KEY": "REDACTED",
+      "X-API-KEY": apiKey,
     },
     body: JSON.stringify({}),
   });
